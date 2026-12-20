@@ -6,13 +6,14 @@
 
 **星爵老灯tvskill** 把一台红米电视的实际改造经验整理成可复用的 Codex Skill。用 **Tigris** 打造大时钟主页和个性背景，通过 ADB 排查广告触发与后台负担，还可以配置 **Marco Movie TV** 或 **LibreTV／DpadTV** 观影入口。
 
-## 2026-11-19 连接与升级维护
+## 2026-12-20 播放器与玻璃 Dock 更新
 
-- **DpadTV** 补充本机服务正常、片库为空或退回搜索框的排查。核对电视端片源连接，同站备用入口验证通过后更新配置。
-- **Marco Movie TV** 补充官方电视版 0.5.26 原位升级、更新入口失败处理，以及现有片源地址的编辑方法。
-- **真机验证** 在红米 A50 上验证两款应用的片库、搜索、详情、实际播放和应用重开，用户确认两款画面与声音正常，原观看记录与续播点逐项核对。
+- **播放器升级**：补充 DpadTV 1.3.1、Marco Movie TV 0.7.23 的官方电视包原位升级流程，安装前核对签名并备份观看数据。
+- **片库恢复并持久保存**：处理请求失败、推荐消失，以及 Marco 当次能看、冷启动又丢源的问题；补充完整订阅导入和电视本机连接服务 1.5 源码。
+- **新桌面保留原壁纸**：Tigris 2.0.30 的玻璃 Dock、角落时钟与焦点样式，保留原厂系统功能和用户背景，区分实体 Home 与 ADB 模拟按键。
+- **真机范围**：用户确认两款音画正常、实体 Home 立即返回、一次重启自动进入桌面且未见视频广告；另完成新订阅冷启动检查，观看记录与收藏核对保留。
 
-本次发布更新 Codex Skill 的操作流程与实测说明，电视安装助手当前发布版本为 **v1.1.0**。[完整更新记录](updates/2026-11-19.md) · [更新介绍图与发布页](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/tag/skill-2026.11.19)
+本次同步 Skill、可复用服务源码和实测说明。**下方旧版电视安装助手仍为 v1.1.0，没有包含本轮升级。** 公开构建默认不内置片源；按流程配置自己的来源，不分发本次私人配置或定制 APK。[完整更新与使用流程](updates/2026-12-20.md) · [上次更新](updates/2026-11-19.md)
 
 ## 下载安卓电视安装包 v1.1.0
 
@@ -93,7 +94,7 @@ python3 scripts/tv_snapshot.py --serial "$TV_SERIAL" --output state/before.json
 
 “请求失败”需要先查服务、客户端接口和媒体地址。本次实测遇到原演示站 HTTP 502；修复后仍使用原 DpadTV，把连接服务放在电视本机运行，电脑不必一直开着。
 
-本机连接服务仅监听电视本机地址，使用客户端配置的片源。DpadTV 1.2.0 和 1.3.0 的点播连接、搜索和续播已通过真机验证。[本机连接服务源码](tools/libretv-bridge/) · [诊断、构建、自动恢复与回退流程](references/libretv-repair.md)
+本机连接服务仅监听电视本机地址，使用用户配置的片源。当前源码为 1.5，可给 DpadTV 提供连接，并为 Marco 提供单主源 AppleCMS 适配及完整配置订阅。新版 Marco 需要核对冷启动后真正采用的订阅，不能仅改旧线路就结束验证。[本机连接服务源码](tools/libretv-bridge/) · [诊断、私有配置、构建与回退](references/libretv-repair.md) · [Marco 持久配置](references/marco-movie-tv.md#新版冷启动后又丢源)
 
 电视或 DpadTV 更新后需要重连时，先核对当前固件、客户端版本和本机接口状态。原位升级前备份配置，升级后复测首页、搜索和续播。[更新后重新连接](references/libretv-repair.md#更新后重新连接)
 
@@ -112,6 +113,7 @@ python3 scripts/tv_snapshot.py --serial "$TV_SERIAL" --output state/before.json
 | 更新后重连（2026-11-14） | HyperOS OS3.0.11.0.PSTAATV，DpadTV 原位升至 1.3.0，使用本机服务 1.2 验证推荐、搜索、视频首帧、音轨和续播，历史与原进度核对一致 |
 | Marco Movie TV（2026-11-14） | 同一台红米的 Android 9／32 位 ARM，电视版 0.5.23 直连既有 AppleCMS 片源，验证分类海报墙、1080p H.264 硬解、音轨和应用重开后续播 |
 | 连接与升级维护（2026-11-19） | HyperOS OS3.0.102.0.PSTAATV，DpadTV 1.3.0 恢复片库与搜索，Marco 官方电视版原位升级至 0.5.26；两款 1920×800 H.264 播放、音轨与应用重开通过核对，用户确认音画正常。见[本次更新](updates/2026-11-19.md) |
+| 播放器与桌面（2026-12-20） | 同固件，DpadTV 1.3.1、Marco TV 0.7.23、Tigris 2.0.30；恢复片库与完整订阅，用户确认两款音画、实体 Home、自动开机桌面。本机服务 1.4 经一次整机重启，随后 1.5 经应用冷启动；原壁纸于重启后恢复，未二次重启。见[完整范围](updates/2026-12-20.md) |
 
 其他型号／固件需要重新取证。关闭 OEM 屏保计时也会停掉该计时下的自动相框，手动相框仍保留。没有承诺去除视频应用内广告、永久无广告，或固定释放多少内存；也没有宣称所有附加功能都完成实测。
 
@@ -123,6 +125,6 @@ python3 -m compileall -q scripts tests tools/libretv-bridge/build.py
 python3 tools/libretv-bridge/build.py --help
 ```
 
-测试使用临时目录内的模拟 ADB，不连接电视；GitHub Actions 运行同样的离线测试，并独立构建、核验原创辅助 APK。测试覆盖 UTF-8 配置暂存、传输中断和保留新历史的回退，不能代替真机验证。增加固件配置时提供脱敏型号／版本、原机产物哈希、设置语义和验证范围，不上传原机二进制或私人素材。
+测试使用临时目录内的模拟 ADB，不连接电视；测试覆盖 UTF-8 配置暂存、传输中断、保留新历史的回退和私有来源配置校验。另有真实 Java API 的离线夹具检查，覆盖完整 Marco 配置、主源选择、CMS 参数、空配置报错及有限推荐探测；本地运行需 JDK 17，并将 `TV_BRIDGE_JSON_JAR` 指向 org.json 20240303 的 JAR，必要时用 `TV_BRIDGE_JAVA_HOME` 指定 JDK。未提供 JAR 时该项会明确跳过。GitHub Actions 校验固定摘要的测试依赖，运行这项检查并构建、验签空片源辅助 APK。这些测试不能代替真机验证。增加固件配置时提供脱敏型号／版本、原机产物哈希、设置语义和验证范围，不上传原机二进制或私人素材。
 
 本仓库的原创指引、脚本、安装助手与本机连接服务采用 MIT。第三方项目采用各自的许可证。[本仓库许可证](LICENSE) · [Tigris](https://github.com/lesnolie/Tigris) · [Marco Movie](https://github.com/Pilipala9919/MarcoMovie) · [LibreTV](https://github.com/LibreSpark/LibreTV) · [DpadTV](https://github.com/AresCNZJ/DpadTV)

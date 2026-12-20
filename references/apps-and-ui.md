@@ -18,6 +18,7 @@ adb -s "$TV_SERIAL" install -r <verified-release.apk>
 - [AresCNZJ/DpadTV](https://github.com/AresCNZJ/DpadTV) 是第三方遥控器客户端。只有用户选择此方案后才安装；也可根据用户已有 LibreTV URL 采用合适入口。官方项目和客户端版本需要互相兼容。
 - 案例 DpadTV 1.2.0，minSdk 23、包名 `com.dpadtv.client`，在 API 28 可安装；APK SHA-256 `8259fc8a1f1c7e9d7ed1efa16c3671b76af9ce7682c4ebe8cfb98227dae9f5b0`。这是历史验证信息，不固定 future latest。源码参考 commit `4dd04cc4e394c808980aeebb2495a5af8d134e74`。
 - 2026-11-14 实测同一电视从 1.2.0 原位升级至 1.3.0。发布 APK 的包名和签名一致，最低 API 为 23，SHA-256 与发布摘要一致。升级前后核对了服务器地址、片源、观看历史和续播点。[DpadTV 1.3.0 发布页](https://github.com/AresCNZJ/DpadTV/releases/tag/v1.3.0)
+- 2026-12-20 原位升至 [DpadTV 1.3.1](https://github.com/AresCNZJ/DpadTV/releases/tag/v1.3.1)（code 104，minSdk 23），Marco 升至官方电视版 0.7.23。两者均与原安装证书匹配；DpadTV 产物可调试，Marco 产物不可调试，后者使用自身的导入与导出功能。[本次修复与验证范围](../updates/2026-12-20.md)
 
 首选用户自己的后端。用户选公开演示站时，从当前上游 README 确认地址、可用性和认证，不把某天的 URL／密码／cookie／第三方采集源写进 skill。示例数据源格式见 [LibreTV Data Sources](https://libretv.is-an.org/wiki/Data-Sources.html)；按用户选择配置有权访问的内容，不承诺演示站长期服务。
 

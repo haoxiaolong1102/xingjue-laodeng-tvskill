@@ -34,16 +34,18 @@ python3 "$TV_SKILL_DIR/scripts/tv_snapshot.py" --serial "$TV_SERIAL" --output "$
 | 请求／现象 | 下一步 |
 | --- | --- |
 | 开机广告、静置跳视频、系统广告开关 | 读 [已验证固件与广告路径](references/firmware-and-ads.md)，先区别触发场景 |
-| 大时钟桌面、Home 键、开机回桌面、背景图 | 读 [Tigris 与壁纸](references/launcher-wallpaper.md) |
+| 大时钟或玻璃 Dock 桌面、Home 键、开机回桌面、背景图 | 读 [Tigris 与壁纸](references/launcher-wallpaper.md)；升级默认保留原背景 |
 | 卡顿、内存、要求所有功能保留 | 读 [后台与性能](references/performance.md) |
 | Marco Movie TV、更新下载或安装失败、已有片源失效 | 读 [Marco Movie TV 安装、升级与片源配置](references/marco-movie-tv.md) |
 | LibreTV／DpadTV 或其他 APK | 读 [应用安装与界面验证](references/apps-and-ui.md) |
 | DpadTV 更新后重连、请求失败、演示站 502、重启后失联 | 读 [LibreTV 连接修复与本机服务](references/libretv-repair.md) |
 
-同时包含多个模式时按基线 → 广告根因 → 桌面 → 后台 → 应用 → 验证推进。
+同时包含多个模式时，先取基线，再按用户指定优先级推进；未指定时可按广告根因 → 桌面 → 后台 → 应用 → 验证处理。
 不要安装与请求无关的应用，也不要把某一型号的包名列表套到所有电视。
 
 本机状态接口正常、推荐却为空或只剩搜索框时，继续检查电视到现有片源的连接。电脑能加载同一接口也需要电视侧验证。更新片源时核对客户端与本机服务各自使用的地址。[片库为空的排查步骤](references/libretv-repair.md#本机服务正常但片库为空)
+
+Marco 新版当次能播放、冷启动后却丢源时，检查完整订阅与旧线路编辑是否写入不同存储；0.7.23 的实测修复采用完整配置订阅。保留旧订阅及历史，验证真正冷启动后的来源和搜索。[持久配置流程](references/marco-movie-tv.md#新版冷启动后又丢源)
 
 ## 3. 用原机证据决定修改
 

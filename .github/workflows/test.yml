@@ -23,6 +23,24 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install official Android API 28 and build tools
         run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-28" "build-tools;35.0.0"'
+      - name: Prepare pinned JSON test dependency
+        env:
+          TV_BRIDGE_JSON_JAR: ${{ runner.temp }}/json-20240303.jar
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          from urllib.request import urlopen
+          with urlopen("https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar", timeout=25) as response:
+              data = response.read()
+          assert hashlib.sha256(data).hexdigest() == "3cf6cd6892e32e2b4c1c39e0f52f5248a2f5b37646fdfbb79a66b46b618414ed"
+          Path(os.environ["TV_BRIDGE_JSON_JAR"]).write_bytes(data)
+          PY
+      - name: Check real API against offline upstream fixtures
+        env:
+          TV_BRIDGE_JSON_JAR: ${{ runner.temp }}/json-20240303.jar
+          TV_BRIDGE_JAVA_HOME: ${{ env.JAVA_HOME_17_X64 }}
+        run: python3 -m unittest discover -s tests -p test_bridge_api.py -v
       - name: Build and verify the original helper (no TV connection)
         run: >-
           python3 tools/libretv-bridge/build.py --sdk "$ANDROID_HOME"
