@@ -1,10 +1,26 @@
-# 星爵老灯tvskill
+# 星爵老灯 TV Skill · 安卓电视桌面与维护工具
 
-> 欢迎使用星爵老灯tvskill！这是“星爵老灯讲AI”的第一个公开 Skill。如果使用中有不合适的地方，欢迎到抖音关注“星爵老灯讲AI”，留言反馈、点个赞。谢谢大家的支持！
+**简体中文** · [English](README.en.md) · [合流官网](https://heliuai.com/?utm_source=github&utm_medium=readme&utm_campaign=tv_skill) · [合流电视工具页](https://heliuai.com/toolkit/tv-skill?utm_source=github&utm_medium=readme&utm_campaign=tv_skill)
 
-让开机后的大屏更清爽，让遥控器用起来更顺手。
+打开电视，先看到时间、喜欢的壁纸和常用应用。需要处理待机后突然播放视频、遥控器 Home 键返回异常，或者更新后片库消失的问题时，可以再用 Codex 逐项排查。
 
-**星爵老灯tvskill** 把一台红米电视的实际改造经验整理成可复用的 Codex Skill。用 **Tigris** 打造大时钟主页和个性背景，通过 ADB 排查广告触发与后台负担，还可以配置 **Marco Movie TV** 或 **LibreTV／DpadTV** 观影入口。
+| 我想做什么 | 从这里开始 | 准备什么 |
+| --- | --- | --- |
+| 换个清爽的桌面，试播开放授权的影片 | [下载 v1.1.0 安装助手](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/tag/v1.1.0) | Android 9 及以上 ARM 电视、U 盘、遥控器 |
+| 查清电视为什么在待机时跳出视频 | [使用 Codex Skill](SKILL.md) | 电脑、Python 3.10+、ADB、电视端授权 |
+| 升级播放器，保留壁纸与观看记录 | [查看 12 月维护指南](updates/2026-12-20.md) | 先核对机型、固件和现有配置，备份后再改 |
+
+**安装助手与维护指南分别更新。** 下方 APK 仍为 v1.1.0。12 月新增的播放器升级、玻璃 Dock 与连接服务说明只随 Skill 和源码发布。
+
+## 用 U 盘安装
+
+1. 在电视设置里查看设备架构和 Android 版本。先读[安装说明](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Xingjue-TVSkill-Setup-1.1.0-guide.txt)，核对[发布页与校验文件](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/tag/v1.1.0)。
+2. 将[电视 APK（159.2 MiB）](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Xingjue-TVSkill-Setup-1.1.0.apk)原样复制到 U 盘，插入电视。在文件管理器或「电视管家 → U 盘安装包」选中 APK，按电视提示确认安装。
+3. 在电视上打开「星爵老灯tvskill」，按需安装 Tigris 大时钟桌面或 Marco 开放片单。先用《大雄兔》或《钢铁之泪》检查离线播放、声音和遥控器操作，两部开放影片无需另配接口。
+
+「桌面与广告设置」提供系统设置入口，默认主页和广告开关由电视固件决定。安装与离线起播已在 Android TV 12 模拟器验证，红米 A50 的开机和静置广告效果需在实际固件上核对。
+
+[安装助手源码（MIT）](tools/android-tv-installer/) · [Marco 开放片单对应源码（GPL-3.0）](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Marco-Open-Films-TVSkill-1.1.0-source.zip) · [开放影片授权与署名](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/OPEN-FILMS-LICENSES.txt)
 
 ## 2026-12-20 播放器与玻璃 Dock 更新
 
@@ -14,16 +30,6 @@
 - **真机范围**：用户确认两款音画正常、实体 Home 立即返回、一次重启自动进入桌面且未见视频广告；另完成新订阅冷启动检查，观看记录与收藏核对保留。
 
 本次同步 Skill、可复用服务源码和实测说明。**下方旧版电视安装助手仍为 v1.1.0，没有包含本轮升级。** 公开构建默认不内置片源；按流程配置自己的来源，不分发本次私人配置或定制 APK。[完整更新与使用流程](updates/2026-12-20.md) · [上次更新](updates/2026-11-19.md)
-
-## 下载安卓电视安装包 v1.1.0
-
-[下载 Android TV APK（159.2 MiB）](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Xingjue-TVSkill-Setup-1.1.0.apk) · [安装说明](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Xingjue-TVSkill-Setup-1.1.0-guide.txt) · [发布页与校验文件](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/tag/v1.1.0)
-
-适用 Android 9 及以上的 ARM 电视。把 APK 拷到 U 盘，插入电视，在文件管理器或「电视管家 → U 盘安装包」中选中 APK，按电视提示确认。打开「星爵老灯tvskill」后，可分别安装 Tigris 大时钟桌面和 Marco 开放片单。随包的《大雄兔》和《钢铁之泪》可直接离线播放，无需 AppleCMS 地址。
-
-「桌面与广告设置」提供系统设置入口，默认主页和广告开关由电视固件决定。安装与离线起播已在 Android TV 12 模拟器验证，红米 A50 的开机和静置广告效果需在实际固件上核对。
-
-[安装助手源码（MIT）](tools/android-tv-installer/) · [Marco 开放片单对应源码（GPL-3.0）](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/Marco-Open-Films-TVSkill-1.1.0-source.zip) · [开放影片授权与署名](https://github.com/haoxiaolong1102/xingjue-laodeng-tvskill/releases/download/v1.1.0/OPEN-FILMS-LICENSES.txt)
 
 ## 桌面与观影
 
@@ -128,3 +134,10 @@ python3 tools/libretv-bridge/build.py --help
 测试使用临时目录内的模拟 ADB，不连接电视；测试覆盖 UTF-8 配置暂存、传输中断、保留新历史的回退和私有来源配置校验。另有真实 Java API 的离线夹具检查，覆盖完整 Marco 配置、主源选择、CMS 参数、空配置报错及有限推荐探测；本地运行需 JDK 17，并将 `TV_BRIDGE_JSON_JAR` 指向 org.json 20240303 的 JAR，必要时用 `TV_BRIDGE_JAVA_HOME` 指定 JDK。未提供 JAR 时该项会明确跳过。GitHub Actions 校验固定摘要的测试依赖，运行这项检查并构建、验签空片源辅助 APK。这些测试不能代替真机验证。增加固件配置时提供脱敏型号／版本、原机产物哈希、设置语义和验证范围，不上传原机二进制或私人素材。
 
 本仓库的原创指引、脚本、安装助手与本机连接服务采用 MIT。第三方项目采用各自的许可证。[本仓库许可证](LICENSE) · [Tigris](https://github.com/lesnolie/Tigris) · [Marco Movie](https://github.com/Pilipala9919/MarcoMovie) · [LibreTV](https://github.com/LibreSpark/LibreTV) · [DpadTV](https://github.com/AresCNZJ/DpadTV)
+
+
+## 交流与反馈
+
+这是「星爵老灯讲AI」的第一个公开 Skill。欢迎在抖音关注「星爵老灯讲AI」，也可以到[合流社群](https://heliuai.com/community?utm_source=github&utm_medium=readme&utm_campaign=tv_skill)交流不同机型的使用经验。建议写清机型、系统版本、试过的操作和实际结果。请勿公开设备序列号、家庭网络信息或订阅地址。
+
+更多日常创作工具见[合流星爵工具台](https://heliuai.com/toolkit?utm_source=github&utm_medium=readme&utm_campaign=tv_skill)。GitHub 安装包可以直接下载，合流站内下载需登录。
